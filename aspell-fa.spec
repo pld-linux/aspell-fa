@@ -3,14 +3,16 @@ Summary(pl.UTF-8):	Perski słownik dla aspella
 Name:		aspell-fa
 Version:	0.11
 %define	subv	0
-Release:	3
+Release:	4
 License:	GPL v2+
 Group:		Applications/Text
-Source0:	http://ftp.gnu.org/gnu/aspell/dict/fa/aspell6-fa-%{version}-%{subv}.tar.bz2
+Source0:	https://ftp.gnu.org/gnu/aspell/dict/fa/aspell6-fa-%{version}-%{subv}.tar.bz2
 # Source0-md5:	47c8599e529fc291a096c12f0b8372ca
 URL:		http://aspell.net/
-BuildRequires:	aspell >= 3:0.60
-Requires:	aspell >= 3:0.60
+# first release with dictionary hashes independent of size_t
+BuildRequires:	aspell >= 3:0.60.8.3-2
+BuildRequires:	which
+Requires:	aspell >= 3:0.60.8.3-2
 BuildArch:	noarch
 BuildRoot:	%{tmpdir}/%{name}-%{version}-root-%(id -u -n)
 
